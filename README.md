@@ -1,7 +1,9 @@
 # FastFreePricing — Home Improvement Pricing Prototype (Phase 1)
 
 **Live demo:** https://samuelsavine.github.io/online-gutter-quote/
+
 **Homeowner dashboard:** https://samuelsavine.github.io/online-gutter-quote/account.html
+
 **Pro & team portal:** https://samuelsavine.github.io/online-gutter-quote/portal.html
 
 Homeowners get a **free Good / Better / Best price range** for a home project. They can then unlock a **paid report** (currently $99 list → $0 launch price). The paid report includes a refined price, a detailed questionnaire, name-your-price tips, contractor-quote comparison, and pro matching. Contractors join through staff invitation or self sign-up, are approved by an admin, and buy leads manually or automatically.
