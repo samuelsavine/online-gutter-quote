@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FastFreePricing — What should your home project cost?</title>
+<title>Fast Free Pricing — Home Project Cost Estimates | What Should Your Project Cost?</title>
+<meta name="description" content="Free Good, Better, and Best cost estimates for gutters, roofing, windows, siding, kitchen and bathroom remodeling, and more, adjusted for your state." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,7 +14,7 @@
 <body>
 
 <header class="site-header">
-  <a class="brand" href="index.html"><span class="brand-mark">F</span>FastFreePricing</a>
+  <a class="brand" href="index.html"><span class="brand-mark">F</span>Fast Free Pricing</a>
   <nav class="site-nav">
     <a href="account.html">My reports</a>
     <a href="portal.html">For pros</a>
@@ -24,26 +25,171 @@
 <main id="landing">
   <section class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">Free · No sales visit · No obligation</p>
+      <p class="eyebrow">Fast Free Pricing · Free home project cost estimator</p>
       <h1>What should your home project <span class="accent">really</span> cost?</h1>
-      <p class="hero-sub">Get Good, Better, and Best price ranges for your exact project in about two minutes —
-        built from public cost data and adjusted for your area.</p>
+      <p class="hero-sub">Get free Good, Better, and Best price ranges for gutters, roofing, windows, kitchen remodels,
+        and 15 more projects. Built from public cost data and adjusted for labor and material prices in your area,
+        before a single contractor walks through your door.</p>
       <div class="hero-cta">
-        <button class="btn btn-primary btn-lg" data-start>Get my free price</button>
-        <span class="hero-note">Takes about 2 minutes</span>
+        <button class="btn btn-accent btn-lg" data-start>Get my free estimate →</button>
+        <span class="hero-note">Takes about 2 minutes · No sign-up or card to start</span>
       </div>
+      <ul class="hero-pills">
+        <li>100% free</li><li>No sales visit</li><li>No obligation</li>
+        <li>19 project categories</li><li>Adjusted for all 50 states</li>
+      </ul>
+      <p class="hero-popular">Popular right now:
+        <button data-pre="gutters">Gutters</button> · <button data-pre="roofing">Roofing</button> ·
+        <button data-pre="windows">Windows</button> · <button data-pre="kitchen">Kitchen remodel</button> ·
+        <button data-pre="hvac">HVAC</button></p>
+    </div>
+  </section>
+
+  <section class="trust-row">
+    <div><h3>No pressure, ever</h3><p>Your price comes first. A contractor only hears about your project if you ask to be contacted.</p></div>
+    <div><h3>Private by default</h3><p>No account and no card to start, and your details are never sold to a long list of callers.</p></div>
+    <div><h3>Honest, sourced numbers</h3><p>Every range is built from public cost data, and the reasoning behind it is printed right on your report.</p></div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="section-head">
+      <h2>Home project cost estimates: pick your project</h2>
+      <p>Nineteen project types, each priced for your state. Tap a project, answer a few questions, and see what
+        homeowners in your area should expect to pay.</p>
+      <input type="search" class="project-search" id="projectSearch" placeholder="Search 19 projects (try “roof” or “kitchen”)" aria-label="Search projects" />
+    </div>
+    <div class="category-grid photo-grid" id="categoryGrid"></div>
+    <p class="hint center hidden" id="noMatch">No matching project. Try another word.</p>
+  </section>
+
+  <section class="section band">
+    <h2 class="section-title">How Fast Free Pricing works</h2>
+    <div class="how">
+      <div class="how-step"><span>1</span><h3>Tell us about your project</h3>
+        <p>A short questionnaire about your home and what you want done. For gutters, roofing, and siding you can trace
+          your home on a satellite map. No ladder, no tape measure.</p></div>
+      <div class="how-step"><span>2</span><h3>Get your free price</h3>
+        <p>Instant Good, Better, and Best ranges for three quality levels, with the reasoning behind the numbers shown
+          right on your report.</p></div>
+      <div class="how-step"><span>3</span><h3>Go deeper, still free</h3>
+        <p>Unlock your full Project Report (normally <s data-list-price>$99</s>, <strong>free during launch</strong>, no card required).
+          Add details and photos to tighten the range, plan a budget, compare real contractor quotes, and, only if you want,
+          get matched with up to three vetted local pros.</p></div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><strong>19</strong><span>project categories</span></div>
+    <div><strong>50</strong><span>states cost-adjusted</span></div>
+    <div><strong>3</strong><span>quality tiers per estimate</span></div>
+    <div><strong>$0</strong><span>launch price, no card required</span></div>
+  </section>
+
+  <section class="section two-col">
+    <div>
+      <h2>Why check the price before you call a contractor?</h2>
+      <p>Quotes for the same job can differ by thousands of dollars from one contractor to the next. Without a reference
+        point, there's no way to know whether a bid is fair, padded, or suspiciously cheap. Fast Free Pricing gives you
+        that reference point first, so you negotiate from knowledge instead of guesswork.</p>
+      <p>Your estimate is a range on purpose. Real prices move with materials, home size, condition, and local labor
+        rates, so an honest answer is a well-built range, not a single made-up number. Pick the tier that matches the
+        finish you want, and you'll know what a fair bid looks like before anyone gives you one.</p>
+    </div>
+    <div class="card includes">
+      <h3>What your report includes</h3>
+      <ul class="check-list">
+        <li>Good, Better, and Best price ranges for your exact project</li>
+        <li>A line-by-line “why this price” breakdown of the factors that moved your number</li>
+        <li>A refined range once you add measurements, details, and photos</li>
+        <li>A budget planner that shows what each tier buys you</li>
+        <li>Quote comparison: enter a contractor's bid and see how it stacks up</li>
+        <li>Optional matching with at most three vetted local pros</li>
+      </ul>
     </div>
   </section>
 
   <section class="section">
-    <h2 class="section-title">Pick a project to start</h2>
-    <div class="category-grid" id="categoryGrid"></div>
+    <div class="section-head">
+      <h2>What actually drives the cost of a home project?</h2>
+      <p>Every estimate weighs the same factors a contractor prices into a bid. Understanding them helps you read your
+        range and spot where a quote is charging you for something you don't need.</p>
+    </div>
+    <div class="factor-grid">
+      <div><h3>Project size</h3><p>Most exterior work is priced by the linear foot or square foot, so the measurement is the single biggest driver. A 10% measuring error becomes a 10% pricing error.</p></div>
+      <div><h3>Materials and quality tier</h3><p>Builder-grade, mid-range, and upscale materials can triple the material bill on the same job, which is why every estimate shows all three tiers side by side.</p></div>
+      <div><h3>Where you live</h3><p>Labor and material prices vary widely by state and metro area. Every rate is adjusted for your state's cost level automatically.</p></div>
+      <div><h3>Condition and prep work</h3><p>Rotten decking under old shingles, lead paint, outdated wiring, or a failing subfloor all add real cost. Honest answers about condition keep your range honest.</p></div>
+      <div><h3>Access and home design</h3><p>Steep roofs, second and third stories, tight lots, HOA rules, and historic-home requirements all slow a crew down, and slower means pricier.</p></div>
+      <div><h3>Timing and scope</h3><p>Rush timelines cost more, and bundling related work (gutters with fascia, windows with trim) usually costs less per item than doing each job separately.</p></div>
+    </div>
   </section>
 
-  <section class="section how">
-    <div class="how-step"><span>1</span><h3>Tell us about your project</h3><p>A short questionnaire — no tape measure needed.</p></div>
-    <div class="how-step"><span>2</span><h3>Get your free price</h3><p>Good, Better, and Best ranges with sources.</p></div>
-    <div class="how-step"><span>3</span><h3>Go deeper for free</h3><p>Refined ranges, quote comparison, and pro matching.</p></div>
+  <section class="section band">
+    <div class="section-head">
+      <h2>Cost guides for every project we price</h2>
+      <p>What each project typically involves, how it's priced, and a free estimate when you're ready.</p>
+    </div>
+    <div class="guide-grid">
+      <article><h3>Gutter cost</h3><p>Priced per linear foot of roofline, including downspouts, hangers, and sealing. Seamless aluminum is the most common choice; steel and copper sit in the Best tier. Gutter guards add a per-foot cost but cut cleaning for years.</p><button class="link-btn" data-pre="gutters">Get the gutter estimate →</button></article>
+      <article><h3>Roof replacement cost</h3><p>Priced per square foot of roof area. Your tier follows the material (architectural shingles, metal, or tile), while pitch, layers to tear off, and decking condition move you within the range.</p><button class="link-btn" data-pre="roofing">Get the roofing estimate →</button></article>
+      <article><h3>Window replacement cost</h3><p>Priced per window, including installation. Vinyl double-pane units anchor the Good tier; wood, fiberglass, and triple-pane glass raise both price and energy savings.</p><button class="link-btn" data-pre="windows">Get the window estimate →</button></article>
+      <article><h3>Exterior door cost</h3><p>Priced per door, slab or pre-hung with frame work. Fiberglass and steel offer the best value; solid wood and added sidelights or smart locks push toward the Best tier.</p><button class="link-btn" data-pre="doors">Get the door estimate →</button></article>
+      <article><h3>Siding cost</h3><p>Priced per square foot of wall area. Vinyl is the budget standard, fiber cement the durable mid-range favorite, and cedar or engineered wood the premium look, plus tear-off and trim.</p><button class="link-btn" data-pre="siding">Get the siding estimate →</button></article>
+      <article><h3>House painting cost</h3><p>Priced per square foot of painted surface, interior or exterior. Prep is the hidden variable: scraping, patching, and priming can be a third of the job on older homes.</p><button class="link-btn" data-pre="painting">Get the painting estimate →</button></article>
+      <article><h3>Kitchen remodel cost</h3><p>Priced as a whole project. Cabinets and countertops dominate the budget, so the tier you pick there matters most; layout changes that move plumbing or gas lines add quickly.</p><button class="link-btn" data-pre="kitchen">Get the kitchen estimate →</button></article>
+      <article><h3>Bathroom remodel cost</h3><p>Priced as a whole project, from a powder-room refresh to a full primary-suite gut. Tile work, fixtures, and any plumbing relocation set the tier.</p><button class="link-btn" data-pre="bathroom">Get the bathroom estimate →</button></article>
+      <article><h3>Flooring cost</h3><p>Priced per square foot installed. Luxury vinyl plank leads the Good tier on value, engineered wood and tile the middle, and solid hardwood the top. Subfloor repair is extra.</p><button class="link-btn" data-pre="flooring">Get the flooring estimate →</button></article>
+      <article><h3>Deck and porch cost</h3><p>Priced per square foot of deck surface. Pressure-treated lumber is the entry point, composite the low-maintenance middle, and hardwood or covered porches the top tier.</p><button class="link-btn" data-pre="decks">Get the deck estimate →</button></article>
+      <article><h3>Fence cost</h3><p>Priced per linear foot, gates included. Chain-link and basic wood privacy fencing start the range; vinyl, aluminum, and composite climb it. Old fence removal is a common add-on.</p><button class="link-btn" data-pre="fences">Get the fence estimate →</button></article>
+      <article><h3>Concrete and driveway cost</h3><p>Priced per square foot poured. Plain broom-finished concrete is the baseline; stamped, stained, and exposed-aggregate finishes, and thicker slabs for heavy vehicles, raise the rate.</p><button class="link-btn" data-pre="concrete">Get the concrete estimate →</button></article>
+      <article><h3>Garage door cost</h3><p>Priced per door, opener included in most installs. Single-layer steel starts the range; insulated, carriage-house, and wood-look doors with smart openers finish it.</p><button class="link-btn" data-pre="garage-doors">Get the garage door estimate →</button></article>
+      <article><h3>HVAC cost</h3><p>Priced per system or unit. Efficiency ratings (SEER2), ductwork condition, and whether you're replacing like-for-like or converting fuel types drive the spread between tiers.</p><button class="link-btn" data-pre="hvac">Get the HVAC estimate →</button></article>
+      <article><h3>Water heater and plumbing cost</h3><p>Priced per job. A standard tank swap is the baseline; tankless units, capacity upgrades, and code-required venting or pan work move the price up.</p><button class="link-btn" data-pre="plumbing">Get the plumbing estimate →</button></article>
+      <article><h3>Electrical and lighting cost</h3><p>Priced per fixture, outlet, or panel job. Recessed lighting and ceiling fans are straightforward; panel upgrades and whole-home rewiring are the big-ticket end.</p><button class="link-btn" data-pre="electrical">Get the electrical estimate →</button></article>
+      <article><h3>Insulation cost</h3><p>Priced per square foot covered. Blown-in attic insulation is the fastest payback in home energy; spray foam costs more per inch but seals air leaks as it insulates.</p><button class="link-btn" data-pre="insulation">Get the insulation estimate →</button></article>
+      <article><h3>Solar and battery cost</h3><p>Priced as a whole system. Panel count, roof condition, and whether you add battery storage set the budget, and your estimate notes where incentives typically apply.</p><button class="link-btn" data-pre="solar">Get the solar estimate →</button></article>
+      <article><h3>Exterior cleaning cost</h3><p>Priced per square foot washed. Pressure washing siding, driveways, and decks is quick and inexpensive; soft-wash roof treatments cost more but protect shingles.</p><button class="link-btn" data-pre="exterior-cleaning">Get the cleaning estimate →</button></article>
+    </div>
+  </section>
+
+  <section class="section narrow-section">
+    <h2>How Fast Free Pricing calculates your price</h2>
+    <p>No guesswork and no contractor markups. Fast Free Pricing starts with the size of your project, traced on a
+      satellite map or entered by hand, and multiplies it by per-unit rates for three quality tiers drawn from public
+      cost data such as published supplier pricing and regional labor data. It then adjusts for your state, your home's
+      stories and condition, the materials you choose, and your timeline, and presents the result as a range with a
+      spread that reflects how much detail you've given us.</p>
+    <p>Add measurements, project details, and photos, and the range tightens. That's the full Project Report, and it's
+      free during our launch with no card required. Every report includes a “why this price” breakdown, so you can see
+      exactly which answers moved your number and by how much. Estimates are planning tools, not binding quotes: permits,
+      hidden damage, and site conditions mean only an on-site contractor can give you an exact figure. But you'll know
+      a fair price when you see one, and that's the whole point.</p>
+    <button class="btn btn-accent btn-lg" data-start>Get my free estimate →</button>
+  </section>
+
+  <section class="section narrow-section faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>How much does Fast Free Pricing cost to use?</summary>
+      <p>Your Good, Better, and Best estimate is always free. The full Project Report normally costs <span data-list-price>$99</span>
+        and is free during our launch. No credit card is required for either.</p></details>
+    <details><summary>How does Fast Free Pricing calculate my estimate?</summary>
+      <p>We multiply your project's size by per-unit rates for three quality tiers, then adjust for your state, your
+        home, the materials you pick, and your timeline. Your report shows each factor and how much it moved the price.</p></details>
+    <details><summary>How accurate are the estimates?</summary>
+      <p>They're planning ranges, not quotes. The free range is intentionally wider; adding measurements, details, and
+        photos narrows it. Answering “not sure” is fine, and it simply widens the range a little.</p></details>
+    <details><summary>Do I have to measure my project myself?</summary>
+      <p>No. For gutters, roofing, siding, fences, decks, and concrete you can trace your home on a satellite map. If
+        you skip it, we assume a typical size and tell you so on the report.</p></details>
+    <details><summary>Will contractors start calling me?</summary>
+      <p>Only if you ask. Your project is shared with at most three vetted local pros, and only after you opt in.</p></details>
+    <details><summary>Which projects can I get a price for?</summary>
+      <p>Gutters, roofing, siding, windows, exterior doors, painting, concrete, decks, fences, garage doors, exterior
+        cleaning, kitchen and bathroom remodeling, flooring, insulation, HVAC, water heaters and plumbing, electrical,
+        and solar.</p></details>
+    <details><summary>Is my information private?</summary>
+      <p>Yes. We never sell your details to lead lists. Your contact information is shared only with the pros you
+        agree to hear from.</p></details>
   </section>
 </main>
 
@@ -59,8 +205,18 @@
   <section class="step" id="stepView" aria-live="polite"></section>
 </main>
 
-<footer class="site-footer">
-  <p>© 2026 FastFreePricing · Estimates are non-binding ranges based on public data and regional averages.</p>
+<footer class="site-footer rich">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand">Fast Free Pricing</p>
+      <p>Free cost estimates for gutters, roofing, windows, siding, kitchen and bathroom remodeling, decks, fences,
+        concrete, HVAC, solar, and more, priced from public cost data and adjusted for your state.</p>
+    </div>
+    <nav><a href="account.html">My reports</a><a href="portal.html">For pros</a></nav>
+  </div>
+  <p class="fine-print">© 2026 Fast Free Pricing · Estimates are non-binding planning ranges based on public data and regional
+    averages. Only an on-site contractor quote is exact.</p>
+  <details class="credits"><summary>Photo credits</summary><ul id="photoCredits"></ul></details>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>

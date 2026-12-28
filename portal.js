@@ -102,7 +102,7 @@ function renderOverview(el) {
     </tbody></table>
     <h3>Category traction</h3>
     <table class="table"><thead><tr><th>Category</th><th>Starts</th><th>Free prices</th><th>Unlocked reports</th><th>Completion</th></tr></thead>
-      <tbody>${cats.map((r) => `<tr><td>${r.c.icon} ${escHtml(r.c.name)}</td><td>${r.starts}</td><td>${r.prices}</td><td>${r.unlocks}</td><td>${Math.round((r.prices / r.starts) * 100)}%</td></tr>`).join("") || `<tr><td colspan="5" class="hint">No activity yet.</td></tr>`}</tbody></table>
+      <tbody>${cats.map((r) => `<tr><td>${escHtml(r.c.name)}</td><td>${r.starts}</td><td>${r.prices}</td><td>${r.unlocks}</td><td>${Math.round((r.prices / r.starts) * 100)}%</td></tr>`).join("") || `<tr><td colspan="5" class="hint">No activity yet.</td></tr>`}</tbody></table>
     <h3>Top ZIP codes</h3>
     <p>${Object.entries(zips).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([z, n]) => `${escHtml(z)} (${n})`).join(" · ") || "—"}</p>
     <h3>A/B test: contractor opt-in placement</h3>
@@ -129,7 +129,7 @@ function renderProjects(el) {
     const r = p.refined || p.free;
     const ho = p.homeownerId ? Store.homeowner(p.homeownerId) : null;
     return `<div class="card">
-      <div class="card-head"><h3>${c.icon} ${escHtml(c.name)} · ${escHtml(p.address.city)}, ${escHtml(p.address.state)} ${escHtml(p.address.zip)}</h3>
+      <div class="card-head"><h3 class="with-thumb">${Report.catLabel(c)} · ${escHtml(p.address.city)}, ${escHtml(p.address.state)} ${escHtml(p.address.zip)}</h3>
         <div>${badge(p.stage === "clt" ? "Report unlocked" : "Free price")} ${p.isLead ? badge(`Lead · ${Store.buyersOf(p.id).length} buyer(s)`, "good") : ""} ${ownBadge(p)}</div></div>
       <p class="hint">${fmtDate(p.createdAt)} · ${escHtml(ho?.email || p.contact?.email || "anonymous")} · Variant ${escHtml(p.abVariant)}</p>
       <p>${TIERS.map((t) => `${TIER_LABEL[t]}: <strong>${fmtUsd(r.tiers[t].low)}–${fmtUsd(r.tiers[t].high)}</strong>`).join(" · ")}</p>
@@ -151,7 +151,7 @@ function renderProjects(el) {
    Contractors (staff-initiated onboarding + approval)
    ======================================================================== */
 function servicesChecks(selected = []) {
-  return `<div class="check-grid">${Store.categories().map((c) => `<label class="check"><input type="checkbox" data-svc="${c.id}" ${selected.includes(c.id) ? "checked" : ""} /> ${c.icon} ${escHtml(c.name)}</label>`).join("")}</div>`;
+  return `<div class="check-grid">${Store.categories().map((c) => `<label class="check"><input type="checkbox" data-svc="${c.id}" ${selected.includes(c.id) ? "checked" : ""} /> ${escHtml(c.name)}</label>`).join("")}</div>`;
 }
 function contractorFields(c = {}) {
   const v = (k) => escHtml(c[k] || "");
@@ -239,7 +239,7 @@ function renderContractors(el) {
 let builderCat = null;
 
 function categoryPicker(current) {
-  return `<select id="catPick">${Store.categories().map((c) => `<option value="${c.id}" ${c.id === current ? "selected" : ""}>${c.icon} ${escHtml(c.name)}</option>`).join("")}</select>`;
+  return `<select id="catPick">${Store.categories().map((c) => `<option value="${c.id}" ${c.id === current ? "selected" : ""}>${escHtml(c.name)}</option>`).join("")}</select>`;
 }
 
 function renderBuilder(el) {
@@ -453,15 +453,16 @@ function testerInput(q) {
    ======================================================================== */
 function renderCategories(el) {
   el.innerHTML = `<h2>Categories &amp; sources</h2>
-    <p class="hint">Sources appear as citations in reports. One per line: <code>Label | https://url</code></p>
+    <p class="hint">Further-reading links appear in reports. One per line: <code>Label | https://url</code></p>
     ${Store.categories().map((c) => `<div class="card" data-cat="${c.id}">
       <div class="row">
-        <label class="field sm">Icon<input data-k="icon" value="${escHtml(c.icon)}" /></label>
+        ${safeImg(c.image) ? `<img class="list-thumb" src="${escHtml(safeImg(c.image))}" alt="" />` : ""}
         <label class="field">Name<input data-k="name" value="${escHtml(c.name)}" /></label>
+        <label class="field">Photo (img/… path or https URL)<input data-k="image" value="${escHtml(c.image || "")}" /></label>
         <label class="check"><input type="checkbox" data-k="active" ${c.active ? "checked" : ""} /> Active</label>
       </div>
       <label class="field">Sources<textarea data-k="sources" rows="3">${escHtml(c.sources.map((s) => `${s.label} | ${s.url}`).join("\n"))}</textarea></label>
-      <label class="field">Cost vs. value note<textarea data-k="roiNote" rows="2">${escHtml(c.roiNote)}</textarea></label>
+      <label class="field">Value-to-your-home note<textarea data-k="roiNote" rows="2">${escHtml(c.roiNote)}</textarea></label>
       <label class="field">Suggested photos (one per line)<textarea data-k="photos" rows="2">${escHtml(c.photos.join("\n"))}</textarea></label>
       <button class="btn btn-ghost btn-sm" data-save="${c.id}">Save</button> <span class="ok hidden">Saved ✓</span>
     </div>`).join("")}`;
@@ -469,7 +470,9 @@ function renderCategories(el) {
     const card = b.closest("[data-cat]");
     const c = Store.category(b.dataset.save);
     const v = (k) => $(`[data-k="${k}"]`, card);
-    c.icon = v("icon").value.trim() || c.icon;
+    const img = v("image").value.trim();
+    if (img && !safeImg(img)) { alert("Photo must be an img/ path or an https URL without quotes, spaces, or parentheses."); return; }
+    c.image = img;
     c.name = v("name").value.trim() || c.name;
     c.active = v("active").checked;
     c.sources = v("sources").value.split("\n").map((l) => l.split("|").map((s) => s.trim())).filter(([l, u]) => l && /^https?:\/\//i.test(u || "")).map(([label, url]) => ({ label, url }));
@@ -584,12 +587,12 @@ function renderOnboarding() {
   };
 
   if (step === 0) {
-    $("#app").innerHTML = shell(`<h2>Welcome to FastFreePricing, ${escHtml(c.contactName)}</h2>
+    $("#app").innerHTML = shell(`<h2>Welcome to Fast Free Pricing, ${escHtml(c.contactName)}</h2>
       <div class="tour">
-        <div><span>📥</span><strong>Leads</strong><p>Homeowners who asked to be contacted for the services you offer, with their project details and price ranges.</p></div>
-        <div><span>⚡</span><strong>Auto-buy</strong><p>Turn on auto-buy and matching leads are purchased for you the moment they arrive.</p></div>
-        <div><span>🧾</span><strong>Billing</strong><p>See lead charges, request refunds for bad leads, and manage your membership.</p></div>
-        <div><span>🪪</span><strong>Credentials</strong><p>Upload your license and insurance — our team verifies them before approval.</p></div>
+        <div><span>1</span><strong>Leads</strong><p>Homeowners who asked to be contacted for the services you offer, with their project details and price ranges.</p></div>
+        <div><span>2</span><strong>Auto-buy</strong><p>Turn on auto-buy and matching leads are purchased for you the moment they arrive.</p></div>
+        <div><span>3</span><strong>Billing</strong><p>See lead charges, request refunds for bad leads, and manage your membership.</p></div>
+        <div><span>4</span><strong>Credentials</strong><p>Upload your license and insurance — our team verifies them before approval.</p></div>
       </div><button class="btn btn-primary" id="next">Get started</button>`);
     $("#next").addEventListener("click", () => advance());
   }
@@ -670,7 +673,7 @@ function leadCard(p, purchase, s) {
   const sold = Store.buyersOf(p.id).length;
   const contact = p.contact || {};
   return `<div class="card">
-    <div class="card-head"><h3>${c.icon} ${escHtml(c.name)} · ${escHtml(p.address.city)}, ${escHtml(p.address.state)} ${escHtml(p.address.zip)}</h3>
+    <div class="card-head"><h3 class="with-thumb">${Report.catLabel(c)} · ${escHtml(p.address.city)}, ${escHtml(p.address.state)} ${escHtml(p.address.zip)}</h3>
       <div>${ownBadge(p)} ${p.photos?.length ? badge(`${p.photos.length} photos`) : ""}</div></div>
     <p class="hint">${fmtDate(p.leadAt || p.createdAt)} · Timeline: ${escHtml(p.universal.G4 || "—")} · ${escHtml(p.universal.G2 || "")} · ${sold}/${s.maxBuyersPerLead} buyers</p>
     <p>Estimated: ${TIERS.map((t) => `${TIER_LABEL[t]} <strong>${fmtUsd(r.tiers[t].low)}–${fmtUsd(r.tiers[t].high)}</strong>`).join(" · ")}</p>

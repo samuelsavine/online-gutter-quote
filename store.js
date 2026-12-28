@@ -57,8 +57,29 @@ const Store = (() => {
     try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
     catch (e) { alert("Prototype storage is full — reset demo data in Admin → Settings."); throw e; }
   };
+  // Upgrades browsers holding data from before the photo/source change
+  const migrate = (db) => {
+    const seed = Object.fromEntries(seedCategories().map((c) => [c.id, c]));
+    let changed = false;
+    db.categories.forEach((c) => {
+      if (!c.image && seed[c.id]) { c.image = seed[c.id].image; delete c.icon; changed = true; }
+      const n = c.sources.length;
+      c.sources = c.sources.filter((s) => !/costvsvalue|homewyse/i.test(s.url));
+      if (/^Cost vs\. value/i.test(c.roiNote || "") && seed[c.id]) { c.roiNote = seed[c.id].roiNote; changed = true; }
+      if (c.sources.length !== n) changed = true;
+    });
+    return changed;
+  };
+  let migrated = false;
   const read = () => {
-    try { const raw = localStorage.getItem(DB_KEY); if (raw) return JSON.parse(raw); } catch { /* reseed */ }
+    try {
+      const raw = localStorage.getItem(DB_KEY);
+      if (raw) {
+        const db = JSON.parse(raw);
+        if (!migrated) { migrated = true; if (migrate(db)) write(db); }
+        return db;
+      }
+    } catch { /* reseed */ }
     const db = seedDb(); write(db); return db;
   };
   const log = (db, actor, action, entity, id, detail = "") =>
@@ -258,6 +279,8 @@ const fmtUsd = (n) => "$" + Math.round(Number(n) || 0).toLocaleString("en-US");
 const fmtDate = (iso) => (iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "—");
 const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
+// Image paths end up inside CSS url(''), so quotes, parens, and whitespace are rejected
+const safeImg = (u) => (/^(https:\/\/|img\/)[^"'()\s\\]+$/i.test(u || "") ? u : "");
 
 function downloadFile(filename, content, mime = "text/plain") {
   const a = document.createElement("a");

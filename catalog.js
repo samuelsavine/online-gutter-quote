@@ -3,8 +3,8 @@
 /* ========================================================================
    Service catalog: questionnaires, pricing models, photo slots.
    Source: home_improvement_questionnaire.txt.
-   PRICING VALUES ARE PLACEHOLDERS — admin-editable in the portal price book;
-   replace with licensed data (e.g. RSMeans / Cost vs Value) before launch.
+   PRICING VALUES ARE PLACEHOLDERS — admin-editable in the portal pricing
+   formula; replace with vetted, licensed data before launch.
    ======================================================================== */
 
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -35,7 +35,7 @@ const NOTES_Q = q("q11", "text", "Anything else we should know about your projec
 
 const SERVICES = [
   {
-    id: "gutters", name: "Gutters", icon: "🌧️",
+    id: "gutters", name: "Gutters",
     questions: [
       q("q1", "single", "What work is needed?", "New installation|Replacement|Repair|Gutter guards only"),
       q("q2", "single", "Which parts of the home?", "Entire home|Selected elevations|Detached structure"),
@@ -67,7 +67,7 @@ const SERVICES = [
     related: ["roofing", "exterior-cleaning", "siding"],
   },
   {
-    id: "doors", name: "Exterior Doors", icon: "🚪",
+    id: "doors", name: "Exterior Doors",
     questions: [
       q("q1", "multi", "Which door locations?", "Front|Rear|Side|Patio|Garage entry"),
       q("q2", "number", "How many doors?", null, { unit: "doors" }),
@@ -97,7 +97,7 @@ const SERVICES = [
     related: ["windows", "garage-doors", "painting"],
   },
   {
-    id: "windows", name: "Windows", icon: "🪟",
+    id: "windows", name: "Windows",
     questions: [
       q("q1", "number", "How many windows?", null, { unit: "windows" }),
       q("q2", "single", "What installation scope?", "Replace existing|New openings|Mixed"),
@@ -126,7 +126,7 @@ const SERVICES = [
     related: ["doors", "siding", "insulation"],
   },
   {
-    id: "siding", name: "Siding", icon: "🏠",
+    id: "siding", name: "Siding",
     questions: [
       q("q1", "single", "What is the project scope?", "Whole house|Selected walls|Repair"),
       q("q2", "measure", "What is the approximate wall area?", null, { unit: "sqft", trace: "wall" }),
@@ -157,7 +157,7 @@ const SERVICES = [
     related: ["windows", "painting", "gutters"],
   },
   {
-    id: "roofing", name: "Roofing", icon: "🏚️",
+    id: "roofing", name: "Roofing",
     questions: [
       q("q1", "single", "What is the project scope?", "Full replacement|Partial replacement|Repair|New roof"),
       q("q2", "single", "What roofing material exists?", "Asphalt shingle|Metal|Tile|Flat membrane|Other"),
@@ -189,7 +189,7 @@ const SERVICES = [
     related: ["gutters", "solar", "insulation"],
   },
   {
-    id: "flooring", name: "Flooring", icon: "🪵",
+    id: "flooring", name: "Flooring",
     questions: [
       q("q1", "text", "Which rooms are included? (e.g. living room, 2 bedrooms, or whole home)"),
       q("q2", "number", "What is the approximate area?", null, { unit: "sqft" }),
@@ -219,7 +219,7 @@ const SERVICES = [
     related: ["painting", "kitchen", "bathroom"],
   },
   {
-    id: "bathroom", name: "Bathroom Remodeling", icon: "🛁",
+    id: "bathroom", name: "Bathroom Remodeling",
     questions: [
       q("q1", "single", "What type of remodel?", "Cosmetic refresh|Tub-shower conversion|Full remodel"),
       q("q2", "number", "What is the bathroom size?", null, { unit: "sqft" }),
@@ -252,7 +252,7 @@ const SERVICES = [
     related: ["flooring", "plumbing", "electrical"],
   },
   {
-    id: "kitchen", name: "Kitchen Remodeling", icon: "🍳",
+    id: "kitchen", name: "Kitchen Remodeling",
     questions: [
       q("q1", "single", "What level of remodel?", "Refresh|Partial|Full"),
       q("q2", "number", "What is the approximate kitchen size?", null, { unit: "sqft" }),
@@ -286,7 +286,7 @@ const SERVICES = [
     related: ["flooring", "electrical", "plumbing"],
   },
   {
-    id: "decks", name: "Decks & Porches", icon: "🪜",
+    id: "decks", name: "Decks & Porches",
     questions: [
       q("q1", "single", "What is the project type?", "New deck|Replacement|Resurfacing|Repair|Porch"),
       q("q2", "measure", "What are the approximate dimensions?", null, { unit: "sqft", trace: "area" }),
@@ -318,7 +318,7 @@ const SERVICES = [
     related: ["fences", "exterior-cleaning", "concrete"],
   },
   {
-    id: "fences", name: "Fences", icon: "🚧",
+    id: "fences", name: "Fences",
     questions: [
       q("q1", "single", "What is the project scope?", "New|Replacement|Repair"),
       q("q2", "measure", "What approximate fence length?", null, { unit: "lf", trace: "line" }),
@@ -349,7 +349,7 @@ const SERVICES = [
     related: ["decks", "concrete"],
   },
   {
-    id: "painting", name: "Painting", icon: "🎨",
+    id: "painting", name: "Painting",
     questions: [
       q("q1", "single", "What areas need painting?", "Interior|Exterior|Both"),
       q("q2", "multi", "Which rooms or exterior surfaces?", "Living areas|Bedrooms|Kitchen|Bathrooms|Exterior walls|Trim|Deck or fence|Other"),
@@ -378,7 +378,7 @@ const SERVICES = [
     related: ["flooring", "siding", "exterior-cleaning"],
   },
   {
-    id: "hvac", name: "HVAC", icon: "❄️",
+    id: "hvac", name: "HVAC",
     questions: [
       q("q1", "single", "What system needs work?", "Central AC|Heat pump|Furnace|Mini-split|Ductwork"),
       q("q2", "single", "What service is required?", "New|Replacement|Repair|Add zone"),
@@ -407,7 +407,7 @@ const SERVICES = [
     related: ["insulation", "electrical", "solar"],
   },
   {
-    id: "plumbing", name: "Water Heaters & Plumbing", icon: "🚰",
+    id: "plumbing", name: "Water Heaters & Plumbing",
     questions: [
       q("q1", "single", "What is the project type?", "Water heater|Fixture|Repiping|Leak|Other"),
       q("q2", "single", "Is this replacement or new installation?", "Replace|New|Repair"),
@@ -437,7 +437,7 @@ const SERVICES = [
     related: ["bathroom", "kitchen"],
   },
   {
-    id: "electrical", name: "Electrical & Lighting", icon: "💡",
+    id: "electrical", name: "Electrical & Lighting",
     questions: [
       q("q1", "single", "What is the project type?", "Lighting|Outlets|Panel|Wiring|EV charger|Other"),
       q("q2", "number", "How many devices or fixtures?", null, { unit: "devices" }),
@@ -469,7 +469,7 @@ const SERVICES = [
     related: ["solar", "hvac"],
   },
   {
-    id: "concrete", name: "Concrete, Driveways & Patios", icon: "🧱",
+    id: "concrete", name: "Concrete, Driveways & Patios",
     questions: [
       q("q1", "single", "What surface is being improved?", "Driveway|Patio|Walkway|Slab|Other"),
       q("q2", "single", "What is the project scope?", "New|Replace|Resurface|Repair"),
@@ -499,7 +499,7 @@ const SERVICES = [
     related: ["decks", "fences"],
   },
   {
-    id: "insulation", name: "Insulation", icon: "🧶",
+    id: "insulation", name: "Insulation",
     questions: [
       q("q1", "multi", "Which areas need insulation?", "Attic|Walls|Crawlspace|Garage|Other"),
       q("q2", "single", "Is this new insulation or an upgrade?", "New|Add to existing|Remove and replace"),
@@ -530,7 +530,7 @@ const SERVICES = [
     related: ["hvac", "roofing", "windows"],
   },
   {
-    id: "garage-doors", name: "Garage Doors", icon: "🚗",
+    id: "garage-doors", name: "Garage Doors",
     questions: [
       q("q1", "number", "How many garage doors?", null, { unit: "doors" }),
       q("q2", "single", "What are the opening dimensions?", "Single (8–9 ft wide)|Double (16 ft wide)|Mixed|Unknown"),
@@ -561,7 +561,7 @@ const SERVICES = [
     related: ["doors", "concrete"],
   },
   {
-    id: "solar", name: "Solar & Battery", icon: "☀️",
+    id: "solar", name: "Solar & Battery",
     questions: [
       q("q1", "single", "What system is desired?", "Solar|Battery|Both"),
       q("q2", "single", "What is the installation location?", "Roof|Ground|Carport"),
@@ -592,7 +592,7 @@ const SERVICES = [
     related: ["roofing", "electrical"],
   },
   {
-    id: "exterior-cleaning", name: "Exterior Cleaning & Pressure Washing", icon: "💦",
+    id: "exterior-cleaning", name: "Exterior Cleaning & Pressure Washing",
     questions: [
       q("q1", "multi", "What surfaces need cleaning?", "Siding|Roof|Driveway|Deck|Fence|Gutters"),
       q("q2", "number", "What is the approximate area?", null, { unit: "sqft" }),
@@ -650,11 +650,30 @@ const UNIT_LABEL = { lf: "linear ft", sqft: "sq ft", each: "units", job: "job" }
 const tierSame = (v) => ({ good: v, better: v, best: v });
 const r2 = (n) => Math.round(n * 100) / 100;
 
+// Wikimedia Commons photos; CC BY / BY-SA licenses require this attribution to be shown
+const PHOTO_CREDITS = {
+  gutters: { by: "Jeremy from Sydney, Australia", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Rain_gutter_and_drain_pipe_(25921162725).jpg" },
+  roofing: { by: "Joe Mabel", license: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:Shingles_atop_roof.jpg" },
+  solar: { by: "Sun Vault Roofing", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Solar_shingle_roof_CertainTeed_Solstice_Madison_WI_Sun_Vault_Roofing_2025.jpg" },
+  siding: { by: "Bark House Archive", license: "CC0", page: "https://commons.wikimedia.org/wiki/File:Bark_House_Siding_on_Residence.jpg" },
+  doors: { by: "Neil Theasby", license: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Front_door_of_Dower_House,_Hassop_-_geograph.org.uk_-_3152346.jpg" },
+  windows: { by: "Ian Harrison", license: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Hillingdon_House_-_geograph.org.uk_-_2579644.jpg" },
+  kitchen: { by: "Rickson93", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Countertop_in_a_white_kitchen.jpg" },
+  bathroom: { by: "Chris Olszewski", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Bathroom,_Interior_of_apartment_in_Brisbane,_2025,_08.jpg" },
+  flooring: { by: "Dearmaswood", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Hardwood_floor_refinishing.jpg" },
+  decks: { by: "peganum from Small Dole, England", license: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Summer_House_-_Flickr_-_peganum_(2).jpg" },
+  fences: { by: "Acabashi", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Chingford_Cricket_Club_boundary_picket_fence,_Chingford,_Essex_2.jpg" },
+  painting: { by: "Lukeroberts", license: "CC BY-SA 2.5", page: "https://commons.wikimedia.org/wiki/File:Modern-Trade-Painter.jpg" },
+  hvac: { by: "JoeBensonAC", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Air_Conditioning_Units_circa_1995.JPG" },
+  plumbing: { by: "Jason Woodhead", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Water_heater_dial_-_Easy_Set_Thermostat,_gas_powered.jpg" },
+  electrical: { by: "Sid Mbog", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Electrician_at_work_(2).jpg" },
+  concrete: { by: "Catalano Concrete", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Concrete_Driveway_02.jpg" },
+  insulation: { by: "The EnergySmart Academy", license: "CC0", page: "https://commons.wikimedia.org/wiki/File:Installing_installation_in_an_attic_(9337).jpg" },
+  "garage-doors": { by: "Pikoshak", license: "CC0", page: "https://commons.wikimedia.org/wiki/File:Garage_Door.png" },
+  "exterior-cleaning": { by: "Pondguru, edited by Veikk0.ma", license: "CC BY 3.0", page: "https://commons.wikimedia.org/wiki/File:K%C3%A4rcher_K3.550_pressure_washing_using_a_Dirtblaster_wand_attachment.webm" },
+};
+
 // Reference links for REQ-05 — placeholders until the data team supplies sourced values
-const COMMON_SOURCES = [
-  { label: "Remodeling Cost vs. Value Report (Zonda/JLC)", url: "https://www.costvsvalue.com/" },
-  { label: "Homewyse cost calculators", url: "https://www.homewyse.com/" },
-];
 const EXTRA_SOURCES = {
   windows: [{ label: "ENERGY STAR — Windows, Doors & Skylights", url: "https://www.energystar.gov/products/residential_windows_doors_and_skylights" }],
   doors: [{ label: "ENERGY STAR — Windows, Doors & Skylights", url: "https://www.energystar.gov/products/residential_windows_doors_and_skylights" }],
@@ -709,14 +728,14 @@ function seedCategories() {
       return out;
     });
     return {
-      id: s.id, name: s.name, icon: s.icon, active: true,
+      id: s.id, name: s.name, image: `img/${s.id}.jpg`, active: true,
       unit: p.unit, min: p.min,
       rate: { good: r2(p.low), better: r2(mid), best: r2(p.high * 1.15) },
       questions,
       photos: s.photos,
       related: s.related,
-      sources: [...COMMON_SOURCES, ...(EXTRA_SOURCES[s.id] || [])],
-      roiNote: "Cost vs. value / ROI data for this category is pending the data-source decision (REQ-17).",
+      sources: [...(EXTRA_SOURCES[s.id] || [])],
+      roiNote: "Resale value notes for this project type are coming soon.",
     };
   });
 }

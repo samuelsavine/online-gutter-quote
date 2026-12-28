@@ -39,15 +39,26 @@ const Report = (() => {
   }
 
   function sources(cat) {
+    const list = cat.sources || [];
     return `<div class="sources">
-      <h4>Sources &amp; further reading</h4>
-      <ol>${cat.sources.map((s) => `<li><a href="${escHtml(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${escHtml(s.label)}</a></li>`).join("")}</ol>
-      <p class="fine">Price ranges are compiled from publicly available data and regional cost adjustments. Not a quote.</p>
+      <h4>How this price is built</h4>
+      ${list.length ? `<p class="hint">Further reading:</p><ol>${list.map((s) => `<li><a href="${escHtml(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${escHtml(s.label)}</a></li>`).join("")}</ol>` : ""}
+      <p class="fine">Price ranges are compiled from publicly available cost data, published supplier pricing, and regional labor adjustments. Not a quote.</p>
     </div>`;
   }
+
+  // Photo tile used on the landing page and wizard; falls back to a solid tile without a photo
+  function photoTile(cat, attrs, selected = false) {
+    const src = safeImg(cat.image);
+    const bg = src ? ` style="background-image:url('${escHtml(src)}')"` : "";
+    return `<button class="category-tile ${selected ? "selected" : ""}" ${attrs}${bg}>
+      <span class="tile-name">${escHtml(cat.name)}</span><span class="tile-arrow" aria-hidden="true">→</span></button>`;
+  }
+
+  const catLabel = (cat) => `${safeImg(cat.image) ? `<img class="cat-thumb" src="${escHtml(safeImg(cat.image))}" alt="" />` : ""}${escHtml(cat.name)}`;
 
   const disclaimer = `<p class="fine"><strong>Non-binding estimate.</strong> Actual prices depend on measurements, site conditions,
     permits, and the contractor you hire.</p>`;
 
-  return { tierCards, summary, sources, disclaimer };
+  return { tierCards, summary, sources, photoTile, catLabel, disclaimer };
 })();

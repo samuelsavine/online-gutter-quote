@@ -34,7 +34,7 @@ function renderList() {
       const c = Store.category(p.categoryId);
       const b = (p.refined || p.free).tiers.better;
       return `<a class="card list-item" href="?project=${encodeURIComponent(p.id)}">
-        <span class="category-icon">${c.icon}</span>
+        ${safeImg(c.image) ? `<img class="list-thumb" src="${escHtml(safeImg(c.image))}" alt="" />` : ""}
         <div><strong>${escHtml(c.name)}</strong><p class="hint">${escHtml(p.address.street)}, ${escHtml(p.address.city)} · ${fmtDate(p.createdAt)}</p></div>
         <span class="list-price">${fmtUsd(b.low)}–${fmtUsd(b.high)}</span></a>`;
     }).join("") || `<p class="hint">No reports yet.</p>`}</div>
@@ -53,7 +53,7 @@ function renderProject(id) {
   $("#view").innerHTML = `
     <a class="back-link no-print" href="account.html">← All reports</a>
     <div class="dash-head">
-      <div><div class="step-cat">${c.icon} ${escHtml(c.name)}</div>
+      <div><div class="step-cat">${Report.catLabel(c)}</div>
         <h1>${escHtml(p.address.street)}, ${escHtml(p.address.city)}, ${escHtml(p.address.state)}</h1>
         <p class="hint">Report created ${fmtDate(p.createdAt)} · Access through ${fmtDate(h.subscriptionEnds)}</p></div>
       <div class="dash-actions no-print">
@@ -98,7 +98,7 @@ function renderProject(id) {
     <section class="card no-print">
       <h2>Photos</h2>
       <div class="thumbs">${p.photos.map((ph) => `<img src="${ph.dataUrl}" alt="" />`).join("") || `<p class="hint">No photos yet.</p>`}</div>
-      <label class="photo-drop small"><input type="file" accept="image/*" multiple hidden /><span>📷 Add photos</span></label>
+      <label class="photo-drop small"><input type="file" accept="image/*" multiple hidden /><span>Add photos</span></label>
     </section>
 
     <section class="card no-print">
@@ -107,7 +107,7 @@ function renderProject(id) {
     </section>
 
     <section class="card">
-      <h2>Cost vs. value</h2>
+      <h2>Value to your home</h2>
       <p>${escHtml(c.roiNote)}</p>
       ${Report.sources(c)}
     </section>`;
@@ -131,7 +131,7 @@ function questionInput(q, cur) {
     input = `<div class="check-grid">${q.options.map((o) => `<label class="check"><input type="checkbox" name="${name}" value="${escHtml(o.label)}" ${sel.includes(o.label) ? "checked" : ""} /> ${escHtml(o.label)}</label>`).join("")}</div>`;
   } else if (q.type === "number") {
     input = `<div class="number-field small"><input type="number" min="0" name="${name}" value="${typeof cur === "number" ? cur : ""}" placeholder="Not sure" />
-      ${q.trace ? `<button type="button" class="btn btn-ghost btn-sm" data-measure="${q.id}">📐 Measure</button>` : ""}</div>`;
+      ${q.trace ? `<button type="button" class="btn btn-ghost btn-sm" data-measure="${q.id}">Measure</button>` : ""}</div>`;
   } else {
     input = `<textarea name="${name}" rows="2">${escHtml(cur || "")}</textarea>`;
   }
@@ -236,7 +236,7 @@ function quotesTable(p, c, result) {
   return `<table class="table"><thead><tr><th>Contractor</th><th>Price</th><th>Unit price</th><th>Where it lands</th><th>What to know</th></tr></thead>
     <tbody>${sorted.map((q) => {
       const a = analyzeQuote(q, c, result);
-      return `<tr><td><strong>${escHtml(q.contractor)}</strong>${q.fileName ? `<br/><span class="hint">📎 ${escHtml(q.fileName)}</span>` : ""}</td>
+      return `<tr><td><strong>${escHtml(q.contractor)}</strong>${q.fileName ? `<br/><span class="hint">Attached: ${escHtml(q.fileName)}</span>` : ""}</td>
         <td>${fmtUsd(q.price)}</td><td>${unitPrice(q)}</td><td>${escHtml(a.position)}</td>
         <td><ul>${a.reasons.map((r) => `<li>${escHtml(r)}</li>`).join("") || "<li>No flags.</li>"}</ul></td></tr>`;
     }).join("")}</tbody></table>

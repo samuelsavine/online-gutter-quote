@@ -26,9 +26,9 @@ Homeowners get a **free Good / Better / Best price range** for a home project. T
 1. Pick a category, enter an address, and confirm the house on a satellite map. The pin can be dragged, and a Google Earth link is provided.
 2. Answer the general questions (property type, timeline, …) and the **short** category questionnaire. "Not sure" is always allowed and widens the range.
 3. Contractor opt-in is **A/B tested**: variant A asks before the free price, variant B after. The split is set in Settings and results show in Overview.
-4. The **free report** shows Good/Better/Best ranges, a summary, and citations (Cost vs Value, Homewyse, admin-entered sources). It also offers the paid report ($99 struck through → $0).
+4. The **free report** shows Good/Better/Best ranges, a summary, a “how this price is built” note, and any admin-entered further-reading links. It also offers the full report ($99 struck through → $0, no card required).
 5. Unlock flow: photos (with a guide; skippable), account, then an **ownership check**. A mismatch requires a reason.
-6. The **dashboard** shows the refined price with rationale, a detailed questionnaire, name-your-price (budget slider with tips), quote comparison (flags price, quantity, removal, and warranty gaps), photos, pro matching, cost vs value, and print-to-PDF.
+6. The **dashboard** shows the refined price with rationale, a detailed questionnaire, name-your-price (budget slider with tips), quote comparison (flags price, quantity, removal, and warranty gaps), photos, pro matching, value to your home, and print-to-PDF.
 
 ## Portal (portal.html)
 
@@ -57,7 +57,9 @@ Homeowners get a **free Good / Better / Best price range** for a home project. T
 | GA4 | Loads only after a Measurement ID (`G-XXXXXXX`) is entered in Settings |
 | Payments, OAuth, email PDF, AI summary/quote extraction | Placeholders |
 
-> ⚠ **All rates and modifiers are placeholders**. Replace them with vetted data in the Pricing formula page. Cost vs Value and Homewyse are copyrighted and have no API, so figures are entered by admins with citations.
+> ⚠ **All rates and modifiers are placeholders**. Replace them with vetted, licensed data in the Pricing formula page.
+
+Category photos come from Wikimedia Commons (CC0 / CC BY / CC BY-SA). Credits are listed in `PHOTO_CREDITS` in `catalog.js` and shown in the site footer, as the licenses require.
 
 ## Files
 

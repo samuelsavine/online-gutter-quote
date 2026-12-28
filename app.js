@@ -61,7 +61,7 @@ function progress() {
 /* ---------- helpers ---------- */
 const head = (tag, title, hint = "") => {
   const c = cat();
-  return `${c ? `<div class="step-cat">${c.icon} ${escHtml(c.name)}</div>` : ""}
+  return `${c ? `<div class="step-cat">${Report.catLabel(c)}</div>` : ""}
     <span class="step-tag">${escHtml(tag)}</span><h2>${escHtml(title)}</h2>${hint ? `<p class="hint">${hint}</p>` : ""}`;
 };
 const nextBtn = (label = "Continue") => `<button class="btn btn-primary" data-go>${label}</button>`;
@@ -74,9 +74,7 @@ const EXCLUSIVE = /^(none|no|no repairs)$|unsure|unknown|not sure/i;
 const RENDER = {
   category(view) {
     view.innerHTML = `${head("Step 1", "What project are you pricing?")}
-      <div class="category-grid">${Store.activeCategories().map((c) => `
-        <button class="category-tile ${state.categoryId === c.id ? "selected" : ""}" data-cat="${c.id}">
-          <span class="category-icon">${c.icon}</span><span>${escHtml(c.name)}</span></button>`).join("")}</div>`;
+      <div class="category-grid photo-grid">${Store.activeCategories().map((c) => Report.photoTile(c, `data-cat="${c.id}"`, state.categoryId === c.id)).join("")}</div>`;
     $$("[data-cat]", view).forEach((b) => b.addEventListener("click", () => {
       if (state.categoryId !== b.dataset.cat) state.answers = {};
       state.categoryId = b.dataset.cat;
@@ -151,7 +149,7 @@ const RENDER = {
     view.className = "step report-step";
     view.innerHTML = `
       <div class="card report-card">
-        <div class="step-cat">${c.icon} ${escHtml(c.name)}</div>
+        <div class="step-cat">${Report.catLabel(c)}</div>
         <h2>Your free price</h2>
         ${Report.tierCards(c, result)}
         ${Report.summary(c, project, result)}
@@ -167,6 +165,7 @@ const RENDER = {
         <span class="badge badge-accent">Limited-time launch special</span>
         <h3>Unlock your full Project Report</h3>
         <div class="price-strike"><s>${fmtUsd(s.paidTierListPrice)}</s> <strong>${s.paidTierPrice ? fmtUsd(s.paidTierPrice) : "$0"}</strong></div>
+        <p class="no-card">No credit card required</p>
         <ul class="check-list">
           <li>Refined Good / Better / Best ranges with the reasoning behind each number</li>
           <li>Detailed questionnaire tailored to your home</li>
@@ -179,9 +178,9 @@ const RENDER = {
       </div>
 
       <div class="locked-preview" aria-hidden="true">
-        <div class="lock-row"><span>🔒 Refined range with rationale</span><span class="blur">$4,350–$4,900</span></div>
-        <div class="lock-row"><span>🔒 Contractor quote comparison</span><span class="blur">3 quotes analyzed</span></div>
-        <div class="lock-row"><span>🔒 Cost vs. value</span><span class="blur">ROI 68%</span></div>
+        <div class="lock-row"><span>Refined range with rationale</span><span class="blur">$4,350–$4,900</span></div>
+        <div class="lock-row"><span>Contractor quote comparison</span><span class="blur">3 quotes analyzed</span></div>
+        <div class="lock-row"><span>Budget planner</span><span class="blur">Better tier fits</span></div>
       </div>
 
       <div class="card">${Report.sources(c)}</div>`;
@@ -198,13 +197,13 @@ const RENDER = {
     const c = cat();
     view.innerHTML = `${head("Optional", "Add photos of your project", "Photos help our team evaluate and measure. You can skip this and add them later.")}
       <div class="photo-guide">
-        <div><span>🏠</span><strong>Wide shot</strong><p>Stand back so the whole area is in frame.</p></div>
-        <div><span>🔍</span><strong>Close-ups</strong><p>Any damage, wear, or problem spots.</p></div>
-        <div><span>📏</span><strong>Scale</strong><p>Include a tape measure or door for size.</p></div>
-        <div><span>🚫</span><strong>Stay safe</strong><p>Never climb a ladder or roof.</p></div>
+        <div><span>1</span><strong>Wide shot</strong><p>Stand back so the whole area is in frame.</p></div>
+        <div><span>2</span><strong>Close-ups</strong><p>Any damage, wear, or problem spots.</p></div>
+        <div><span>3</span><strong>Scale</strong><p>Include a tape measure or door for size.</p></div>
+        <div><span>!</span><strong>Stay safe</strong><p>Never climb a ladder or roof.</p></div>
       </div>
       <p class="hint">Suggested for ${escHtml(c.name)}: ${c.photos.map(escHtml).join(" · ")}</p>
-      <label class="photo-drop"><input type="file" accept="image/*" multiple hidden /><span>📷 Upload or take photos</span></label>
+      <label class="photo-drop"><input type="file" accept="image/*" multiple hidden /><span>Upload or take photos</span></label>
       <div class="thumbs">${state.photos.map((p) => `<img src="${p.dataUrl}" alt="" />`).join("")}</div>
       ${nextBtn("Continue")} <button class="btn btn-ghost" data-skip>Skip for now</button>`;
     $("input[type=file]", view).addEventListener("change", async (e) => {
@@ -318,7 +317,7 @@ const QUESTION = {
     const unit = q.role === "quantity" && c.unit !== "job" ? UNIT_LABEL[c.unit] : q.unit;
     body.innerHTML = `<div class="number-field"><input type="number" min="0" inputmode="numeric" value="${typeof cur === "number" ? cur : ""}" /><span>${escHtml(unit || "")}</span></div>
       <div class="options inline">
-        ${q.trace ? `<button class="option pill" data-measure>📐 Measure on a satellite map</button>` : ""}
+        ${q.trace ? `<button class="option pill" data-measure>Measure on a satellite map</button>` : ""}
         <button class="option pill" data-unsure>Not sure</button>
       </div>${nextBtn()}`;
     const input = $("input", body);
@@ -410,6 +409,7 @@ function finish() {
 function start(preselect) {
   $("#landing").classList.add("hidden");
   $("#wizard").classList.remove("hidden");
+  window.scrollTo(0, 0);
   if (preselect) {
     state.categoryId = preselect;
     Analytics.track("category_select", { categoryId: preselect });
@@ -423,9 +423,21 @@ function start(preselect) {
 }
 
 Analytics.initGa();
-$("#categoryGrid").innerHTML = Store.activeCategories().map((c) => `
-  <button class="category-tile" data-pre="${c.id}"><span class="category-icon">${c.icon}</span><span>${escHtml(c.name)}</span></button>`).join("");
+$("#categoryGrid").innerHTML = Store.activeCategories().map((c) => Report.photoTile(c, `data-pre="${c.id}"`)).join("");
 $$("[data-pre]").forEach((b) => b.addEventListener("click", () => start(b.dataset.pre)));
 $$("[data-start]").forEach((b) => b.addEventListener("click", () => start()));
+$$("[data-list-price]").forEach((el) => { el.textContent = fmtUsd(Store.settings().paidTierListPrice); });
+$("#projectSearch").addEventListener("input", (e) => {
+  const term = e.target.value.trim().toLowerCase();
+  let shown = 0;
+  $$("#categoryGrid [data-pre]").forEach((t) => {
+    const hit = !term || t.textContent.toLowerCase().includes(term) || t.dataset.pre.includes(term);
+    t.classList.toggle("hidden", !hit);
+    if (hit) shown++;
+  });
+  $("#noMatch").classList.toggle("hidden", shown > 0);
+});
+$("#photoCredits").innerHTML = Object.entries(PHOTO_CREDITS).map(([id, p]) =>
+  `<li>${escHtml(SERVICES_BY_ID[id]?.name || id)}: <a href="${escHtml(safeUrl(p.page))}" target="_blank" rel="noopener noreferrer">photo</a> by ${escHtml(p.by)}, ${escHtml(p.license)}</li>`).join("");
 $("#backBtn").addEventListener("click", back);
 Analytics.track("landing_view");

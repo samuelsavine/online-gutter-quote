@@ -15,7 +15,7 @@ const Payments = (() => {
       overlay.innerHTML = `
         <div class="pay-modal" role="dialog" aria-modal="true" aria-label="Checkout">
           <div class="pay-head">
-            <span class="pay-brand">FastFreePricing</span>
+            <span class="pay-brand">Fast Free Pricing</span>
             <span class="pay-test-badge">PAYMENT PLACEHOLDER</span>
           </div>
           <p class="pay-desc"></p>
